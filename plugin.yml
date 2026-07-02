@@ -1,0 +1,42 @@
+package fr.customplugin.flygod;
+
+import fr.customplugin.flygod.commands.FlyCommand;
+import fr.customplugin.flygod.commands.GodCommand;
+import fr.customplugin.flygod.commands.PermCommand;
+import fr.customplugin.flygod.listeners.PlayerListener;
+import fr.customplugin.flygod.managers.GodModeManager;
+import fr.customplugin.flygod.managers.PermissionManager;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class FlyGodPlugin extends JavaPlugin {
+
+    private PermissionManager permissionManager;
+    private GodModeManager godModeManager;
+
+    @Override
+    public void onEnable() {
+        this.permissionManager = new PermissionManager(this);
+        this.godModeManager = new GodModeManager();
+
+        getCommand("fly").setExecutor(new FlyCommand());
+        getCommand("god").setExecutor(new GodCommand(this));
+        getCommand("flygodperm").setExecutor(new PermCommand(this));
+
+        getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
+
+        getLogger().info("FlyGod active : commandes /fly, /god et /flygodperm pretes.");
+    }
+
+    @Override
+    public void onDisable() {
+        getLogger().info("FlyGod desactive.");
+    }
+
+    public PermissionManager getPermissionManager() {
+        return permissionManager;
+    }
+
+    public GodModeManager getGodModeManager() {
+        return godModeManager;
+    }
+}

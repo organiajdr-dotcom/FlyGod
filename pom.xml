@@ -1,0 +1,36 @@
+package fr.customplugin.flygod.managers;
+
+import org.bukkit.entity.Player;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Garde en memoire la liste des joueurs actuellement en mode invincible.
+ */
+public class GodModeManager {
+
+    private final Set<UUID> godPlayers = new HashSet<>();
+
+    public boolean isGod(Player player) {
+        return godPlayers.contains(player.getUniqueId());
+    }
+
+    public boolean toggle(Player player) {
+        UUID uuid = player.getUniqueId();
+        if (godPlayers.contains(uuid)) {
+            godPlayers.remove(uuid);
+            player.setHealth(player.getHealth()); // force la mise a jour de l'affichage
+            return false;
+        } else {
+            godPlayers.add(uuid);
+            player.setFireTicks(0);
+            return true;
+        }
+    }
+
+    public void remove(Player player) {
+        godPlayers.remove(player.getUniqueId());
+    }
+}
